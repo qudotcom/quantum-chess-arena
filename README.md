@@ -1,17 +1,18 @@
 # Centrale Quanta — Quantum Chess Arena ♟️⚛️
 
-A multiplayer web platform for **quantum chess**: pieces can be split into superposition, carry complex amplitudes, become entangled, and merge back together. Players register, join a club, play practice games against an AI, and compete in knockout tournaments.
+A multiplayer web platform for **quantum chess**: a piece can be split over two squares, each branch carries a complex amplitude, and the branches can merge back. Players register, play practice games against an AI and compete in knockout tournaments. Built for the Centrale Quanta club of École Centrale Casablanca.
 
 ## Features
 
 - **Quantum game engine** (`app/modules/tournament/engine.py`)
   - Every square holds a list of piece states with a complex **amplitude** and **phase**
   - **Split moves** put a piece into superposition across two squares; **merge moves** recombine its branches
-  - **Entanglement** tracking, rendered in the UI as matching colour tags
+  - **Captures are measurements**: taking a piece in superposition succeeds with the probability that it is really there
+  - The two branches of a split piece stay linked, and the board shows them with the same colour tag
   - Move legality, clone-safe state copies, and game-over detection
 - **AI opponent** (`ai.py`) that scores positions by **probability-weighted material** and picks among candidate moves, with difficulty levels
 - **Tournaments**: brackets, automatic winner advancement, and chess clocks
-- **Accounts & clubs**: registration and login (bcrypt password hashing, session middleware) and a club board
+- **Accounts**: registration and login (bcrypt password hashing, signed session cookies), and a page that presents the club
 
 ## Architecture
 
@@ -54,7 +55,7 @@ Open http://localhost:8000. The SQLite database is created on first start in `da
 
 ## Tech stack
 
-FastAPI · SQLAlchemy · Jinja2 · passlib/bcrypt · NumPy · Cirq · vanilla JavaScript
+FastAPI · SQLAlchemy · Jinja2 · bcrypt · vanilla JavaScript
 
 ## License
 
